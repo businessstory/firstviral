@@ -4,8 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { consultingReviews } from "@/data/consulting-reviews";
+import { trackPixel } from "@/components/MetaPixel";
 
 const APPLY_URL = "https://open.kakao.com/o/sMNhLR0i";
+
+// 신청 문의 버튼 클릭을 메타 광고 픽셀에 "문의(Contact)"로 알린다.
+const trackApply = () => trackPixel("Contact", { content_name: "인스타 컨설팅 29,000원" });
 
 // 상세페이지 이미지 (위에서부터 순서대로 노출, 모두 가로 1080px)
 const detailImages: { src: string; height: number; animated?: boolean }[] = [
@@ -136,7 +140,7 @@ export default function ConsultingDetail() {
           </span>
         </span>
       </div>
-      <a href={APPLY_URL} target="_blank" rel="noreferrer" className={`mt-5 ${APPLY_BTN}`}>
+      <a href={APPLY_URL} onClick={trackApply} target="_blank" rel="noreferrer" className={`mt-5 ${APPLY_BTN}`}>
         인스타 컨설팅 신청 문의하기
       </a>
     </div>
@@ -291,7 +295,7 @@ export default function ConsultingDetail() {
                 <Nowrap>제가 연락드릴게요!</Nowrap>
               </p>
               <a
-                href={APPLY_URL}
+                href={APPLY_URL} onClick={trackApply}
                 target="_blank"
                 rel="noreferrer"
                 className="mx-auto mt-8 flex h-14 w-full max-w-md items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0066cc] px-5 text-[min(4.2vw,17px)] font-semibold text-white transition-transform hover:scale-[1.02] hover:bg-[#0058b0] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black active:scale-[0.98]"
@@ -321,7 +325,7 @@ export default function ConsultingDetail() {
               ))}
             </ul>
             <div className="mt-8 hidden lg:block">
-              <a href={APPLY_URL} target="_blank" rel="noreferrer" className={APPLY_BTN}>
+              <a href={APPLY_URL} onClick={trackApply} target="_blank" rel="noreferrer" className={APPLY_BTN}>
                 1:1 컨설팅 신청하기
               </a>
             </div>
@@ -343,7 +347,7 @@ export default function ConsultingDetail() {
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-100 bg-white/95 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-[720px] items-center gap-3 px-4 py-2.5">
           <span className="shrink-0 text-lg font-semibold" style={{ color: ACCENT }}>29,000원</span>
-          <a href={APPLY_URL} target="_blank" rel="noreferrer" className={APPLY_BTN}>
+          <a href={APPLY_URL} onClick={trackApply} target="_blank" rel="noreferrer" className={APPLY_BTN}>
             컨설팅 신청하기
           </a>
         </div>

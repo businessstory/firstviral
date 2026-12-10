@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>회원가입 시: 이메일 주소, 비밀번호(암호화 저장). 구글 계정으로 가입 시 구글이 제공하는 이메일 주소.</li>
             <li>무료 자료 신청 / 상담 신청 시: 이름, 휴대전화번호, 이메일 주소, 신청 자료 종류, 상담 내용(입력한 경우).</li>
-            <li>서비스 이용 과정에서 자동 수집되는 정보: 접속 로그, 방문 일시, 서비스 이용 기록, 기기·브라우저 정보(Vercel Analytics를 통한 통계성 정보).</li>
+            <li>서비스 이용 과정에서 자동 수집되는 정보: 접속 로그, 방문 일시, 서비스 이용 기록, 기기·브라우저 정보(Vercel Analytics를 통한 통계성 정보), Meta 픽셀을 통한 방문·버튼 클릭 정보(광고 성과 측정 및 맞춤형 광고 제공 목적).</li>
           </ul>
           <p className="mt-3 font-semibold text-neutral-800">나. 수집 방법</p>
           <p className="mt-2">
@@ -136,7 +136,7 @@ export default function PrivacyPage() {
         <article>
           <h2 className="text-base font-bold text-brand-950">9. 쿠키(Cookie)의 운영</h2>
           <p className="mt-2">
-            회사는 서비스 이용 통계 분석 및 로그인 상태 유지를 위하여 쿠키 및 브라우저 로컬 저장소를 사용할
+            회사는 서비스 이용 통계 분석, 광고 성과 측정(Meta 픽셀) 및 로그인 상태 유지를 위하여 쿠키 및 브라우저 로컬 저장소를 사용할
             수 있습니다. 이용자는 브라우저 설정을 통해 쿠키 저장을 거부할 수 있으나, 이 경우 로그인이 필요한
             일부 서비스 이용에 어려움이 있을 수 있습니다.
           </p>
