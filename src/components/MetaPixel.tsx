@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { captureUtmVisit } from "@/lib/campaignTracking";
 
 // 메타(페이스북·인스타그램) 광고 픽셀. 픽셀 ID는 페이지 소스에 공개되는 값이라 비밀이 아니다.
 const PIXEL_ID = "2198749713926321";
@@ -63,6 +64,7 @@ export default function MetaPixel() {
 
   useEffect(() => {
     if (!pathname || isExcluded(pathname)) return;
+    captureUtmVisit();
     ensurePixel();
     window.fbq?.("track", "PageView");
   }, [pathname]);

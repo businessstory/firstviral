@@ -306,3 +306,19 @@ CREATE TABLE IF NOT EXISTS scraper_state (
 
 ALTER TABLE scraper_state ENABLE ROW LEVEL SECURITY;
 -- service_role 키로만 접근 (스크래퍼 서버 전용). 공개 정책 없음.
+
+-- 광고 캠페인 추적 (2026-12): UTM으로 들어온 방문(visit)과 "신청 문의" 버튼 클릭(contact)
+-- 매일 아침 10시 /api/cron/campaign-report 가 캠페인별로 세어 이메일로 보낸다.
+-- 서버(API 라우트)만 service role 키로 읽고 쓰므로 anon 정책은 만들지 않는다.
+CREATE TABLE IF NOT EXISTS campaign_events (
+  id BIGSERIAL PRIMARY KEY,
+  event TEXT NOT NULL CHECK (event IN ('visit', 'contact')),
+  path TEXT,
+  utm_source TEXT,
+  utm_medium TEXT,
+  utm_campaign TEXT,
+  utm_content TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+ALTER TABLE campaign_events ENABLE ROW LEVEL SECURITY;
+CREATE INDEX IF NOT EXISTS campaign_events_created_at_idx ON campaign_events (created_at);

@@ -5,11 +5,16 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { consultingReviews } from "@/data/consulting-reviews";
 import { trackPixel } from "@/components/MetaPixel";
+import { recordContact } from "@/lib/campaignTracking";
 
 const APPLY_URL = "https://open.kakao.com/o/sMNhLR0i";
 
 // 신청 문의 버튼 클릭을 메타 광고 픽셀에 "문의(Contact)"로 알린다.
-const trackApply = () => trackPixel("Contact", { content_name: "인스타 컨설팅 29,000원" });
+// 같은 클릭을 우리 DB에도 캠페인(UTM)과 함께 기록한다 (매일 아침 광고 리포트용).
+const trackApply = () => {
+  trackPixel("Contact", { content_name: "인스타 컨설팅 29,000원" });
+  recordContact();
+};
 
 // 상세페이지 이미지 (위에서부터 순서대로 노출, 모두 가로 1080px)
 const detailImages: { src: string; height: number; animated?: boolean }[] = [
