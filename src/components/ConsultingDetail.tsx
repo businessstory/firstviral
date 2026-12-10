@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { consultingReviews } from "@/data/consulting-reviews";
 
-const APPLY_URL = "https://open.kakao.com/o/sJy1y4Qi";
+const APPLY_URL = "https://open.kakao.com/o/sMNhLR0i";
 
 // 상세페이지 이미지 (위에서부터 순서대로 노출, 모두 가로 1080px)
 const detailImages: { src: string; height: number; animated?: boolean }[] = [
@@ -131,13 +131,13 @@ export default function ConsultingDetail() {
         <span className="text-right">
           <span className="block text-sm text-neutral-400 line-through">69,000원</span>
           <span className="flex items-baseline gap-2">
-            <span className="text-base font-semibold text-[#bf4800]">57%</span>
-            <span className="text-2xl font-semibold" style={{ color: ACCENT }}>30,000원</span>
+            <span className="text-base font-semibold text-[#bf4800]">58%</span>
+            <span className="text-2xl font-semibold" style={{ color: ACCENT }}>29,000원</span>
           </span>
         </span>
       </div>
       <a href={APPLY_URL} target="_blank" rel="noreferrer" className={`mt-5 ${APPLY_BTN}`}>
-        PDF 3종 + 컨설팅 신청하기
+        인스타 컨설팅 신청 문의하기
       </a>
     </div>
   );
@@ -178,7 +178,7 @@ export default function ConsultingDetail() {
             <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold ring-1 ring-white/25">지금 신청하면</p>
             <h2 className="mt-3 text-[min(6vw,30px)] font-semibold leading-snug tracking-tight">
               <span className="block whitespace-nowrap">PDF 3종 + 1:1 컨설팅을</span>
-              <span className="block whitespace-nowrap"><span className="text-[#2997ff]">30,000원</span>에 모두 드려요</span>
+              <span className="block whitespace-nowrap"><span className="text-[#2997ff]">29,000원</span>에 모두 드려요</span>
             </h2>
             <ol className="mt-6 grid gap-3 md:grid-cols-2">
               {BENEFITS.map((b, i) => (
@@ -195,7 +195,7 @@ export default function ConsultingDetail() {
               ))}
             </ol>
             <p className="mt-5 text-center text-[13px] text-white/70">
-              정가 <span className="line-through">69,000원</span> → <b className="text-white">30,000원</b> · PDF 3종은 신청 후 카카오톡으로 보내 드려요
+              정가 <span className="line-through">69,000원</span> → <b className="text-white">29,000원</b> · PDF 3종은 신청 후 카카오톡으로 보내 드려요
             </p>
           </section>
 
@@ -296,7 +296,7 @@ export default function ConsultingDetail() {
                 rel="noreferrer"
                 className="mx-auto mt-8 flex h-14 w-full max-w-md items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0066cc] px-5 text-[min(4.2vw,17px)] font-semibold text-white transition-transform hover:scale-[1.02] hover:bg-[#0058b0] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black active:scale-[0.98]"
               >
-                인스타그램 PDF 3종 및 컨설팅 신청하기
+                인스타 컨설팅 신청 문의하기
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden>
                   <path d="M9 6l6 6-6 6" />
                 </svg>
@@ -342,7 +342,7 @@ export default function ConsultingDetail() {
       {/* 모바일 하단 고정 신청 바 */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-100 bg-white/95 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-[720px] items-center gap-3 px-4 py-2.5">
-          <span className="shrink-0 text-lg font-semibold" style={{ color: ACCENT }}>30,000원</span>
+          <span className="shrink-0 text-lg font-semibold" style={{ color: ACCENT }}>29,000원</span>
           <a href={APPLY_URL} target="_blank" rel="noreferrer" className={APPLY_BTN}>
             컨설팅 신청하기
           </a>

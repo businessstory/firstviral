@@ -21,7 +21,7 @@ const classes: ClassItem[] = [
     image: "/class/pdf3-consulting.webp",
     title: "[780명 구매 완료] 인스타 PDF 3종 + 1:1 맞춤 컨설팅",
     tag: "PDF 3종 + 컨설팅",
-    priceLabel: "30,000원",
+    priceLabel: "29,000원",
     originalPriceLabel: "69,000원",
     cta: { type: "page", href: "/consulting" },
   },
