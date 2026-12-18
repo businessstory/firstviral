@@ -2,6 +2,7 @@
 // 규칙: 글마다 문구가 달라야 한다 (같은 글이 있으면 어디까지 올렸는지 헷갈림). 한 글 500자 이하.
 // 글을 추가할 때는 맨 아래에 이어 붙인다. 이미 올라간 위쪽 글은 지우거나 순서를 바꾸지 않는다.
 // 모든 글의 마지막 줄에는 CLOSING 문구가 자동으로 붙는다 (글 본문에 따로 쓰지 않는다).
+// CLOSING을 바꿔도 이미 올라간 글은 본문으로 알아보므로 처음부터 다시 올라가지 않는다.
 
 const POSTS: string[] = [
   // ── 이미 올라간 글 (지우거나 순서 바꾸지 않기) ──
@@ -484,7 +485,10 @@ const POSTS: string[] = [
 주변에서 기둥 같은 사람`,
 ];
 
-// 모든 글 마지막에 무조건 붙는 문구 (사장님 지정)
-const CLOSING = "DM 보내주세요 선착순 한정 무료로 사주 봐드릴게요";
+// 모든 글 마지막에 무조건 붙는 문구 (사장님 지정, 2026-12-18 변경)
+export const CLOSING = "제 프로필 링크 누르시면 매일 선착순 5분씩 사주 봐드리고 있어요\n많은 참여 바랍니다";
 
-export const SAJU_THREADS_QUEUE: string[] = POSTS.map((post) => `${post.trimEnd()}\n\n${CLOSING}`);
+// 마지막 문구 없는 본문. 발행 위치를 찾을 때는 이걸로 비교한다 (마지막 문구가 바뀌어도 이미 올라간 글을 알아보도록).
+export const SAJU_THREADS_BODIES: string[] = POSTS.map((post) => post.trimEnd());
+
+export const SAJU_THREADS_QUEUE: string[] = SAJU_THREADS_BODIES.map((body) => `${body}\n\n${CLOSING}`);

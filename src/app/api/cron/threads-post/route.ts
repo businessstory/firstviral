@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminBasicAuth } from "@/lib/adminAuth";
-import { SAJU_THREADS_QUEUE } from "@/data/threads-saju-queue";
+import { SAJU_THREADS_BODIES, SAJU_THREADS_QUEUE } from "@/data/threads-saju-queue";
 
-// 사주 쓰레드 계정 자동 발행. vercel.json 크론이 하루 10번(slot=1~10) 이 라우트를 부른다.
+// 사주 쓰레드 계정 자동 발행. vercel.json 크론이 매일 밤 10시~12시(KST)에 12번(slot=1~12) 이 라우트를 부른다.
+// Vercel 무료 요금제는 크론을 "그 시간대 안 아무 때나" 실행해서 두 개가 겹칠 수 있다.
+// 그래서 크론 호출은 시작 전에 무작위로 잠깐 기다리고, 직전 글이 MIN_GAP_MS 안에 올라갔으면 건너뛴다.
 // 상태 저장용 DB 없이 동작한다: 계정의 최근 글을 읽어서 대기열(SAJU_THREADS_QUEUE)의
 // 어디까지 올라갔는지 찾고, 그다음 글 하나를 올린다. 그래서 같은 글이 두 번 올라가지 않는다.
 //
@@ -14,6 +16,8 @@ export const maxDuration = 60;
 const API = "https://graph.threads.net/v1.0";
 const ALERT_TO = "tlawjdgur11@naver.com";
 const LOW_QUEUE_WARNING = 20; // 남은 글이 이 개수 이하면 하루 첫 발행 때 알림
+const MIN_GAP_MS = 2 * 60 * 1000; // 직전 글과 최소 간격 (같은 글이 동시에 두 번 올라가는 것 방지)
+const MAX_JITTER_MS = 40 * 1000;
 
 function normalize(text: string) {
   return text.replace(/\s+/g, " ").trim();
@@ -34,17 +38,21 @@ async function sendAlert(subject: string, body: string) {
   }).catch(() => {});
 }
 
-// 최근 글을 최신순으로 보고, 대기열에 있는 글 중 가장 최근에 올라간 것의 위치를 찾는다.
-async function lastPostedIndex(userId: string, token: string): Promise<number> {
+// 최근 글을 최신순으로 보고, 대기열 글 중 가장 최근에 올라간 것의 위치와 가장 최근 글의 시각을 찾는다.
+// 본문(마지막 문구 제외)으로 비교하므로 마지막 문구를 바꿔도 이미 올라간 글을 알아본다.
+async function readAccount(userId: string, token: string): Promise<{ last: number; newestAt: number | null }> {
   const res = await fetch(`${API}/${userId}/threads?fields=text,timestamp&limit=50&access_token=${token}`);
   if (!res.ok) throw new Error(`list ${res.status}: ${await res.text()}`);
-  const { data } = (await res.json()) as { data: { text?: string }[] };
-  const indexByText = new Map(SAJU_THREADS_QUEUE.map((t, i) => [normalize(t), i]));
+  const { data } = (await res.json()) as { data: { text?: string; timestamp?: string }[] };
+  const newestAt = data[0]?.timestamp ? Date.parse(data[0].timestamp) : null;
+  const bodies = SAJU_THREADS_BODIES.map(normalize);
   for (const post of data) {
-    const idx = post.text ? indexByText.get(normalize(post.text)) : undefined;
-    if (idx !== undefined) return idx;
+    if (!post.text) continue;
+    const text = normalize(post.text);
+    const idx = bodies.findIndex((body) => text === body || text.startsWith(body + " "));
+    if (idx !== -1) return { last: idx, newestAt };
   }
-  return -1; // 아직 대기열 글이 하나도 안 올라감
+  return { last: -1, newestAt }; // 아직 대기열 글이 하나도 안 올라감
 }
 
 async function publish(userId: string, token: string, text: string): Promise<string> {
@@ -82,8 +90,15 @@ export async function GET(req: NextRequest) {
 
   const slot = Number(req.nextUrl.searchParams.get("slot") ?? "0");
 
+  if (isCron) {
+    await new Promise((r) => setTimeout(r, Math.random() * MAX_JITTER_MS));
+  }
+
   try {
-    const last = await lastPostedIndex(userId, token);
+    const { last, newestAt } = await readAccount(userId, token);
+    if (isCron && newestAt && Date.now() - newestAt < MIN_GAP_MS) {
+      return NextResponse.json({ status: "skipped_too_soon" });
+    }
     const next = last + 1;
     const remaining = SAJU_THREADS_QUEUE.length - next;
 
@@ -97,7 +112,7 @@ export async function GET(req: NextRequest) {
     if (slot === 1 && remaining - 1 <= LOW_QUEUE_WARNING) {
       await sendAlert(
         `남은 글 ${remaining - 1}개`,
-        `준비해 둔 사주 글이 ${remaining - 1}개 남았어요 (하루 10개씩 올라가요).\nClaude에게 "사주 쓰레드 글 더 써줘"라고 말해 주세요.`
+        `준비해 둔 사주 글이 ${remaining - 1}개 남았어요 (매일 밤 10~12시에 12개씩 올라가요).\nClaude에게 "사주 쓰레드 글 더 써줘"라고 말해 주세요.`
       );
     }
 
