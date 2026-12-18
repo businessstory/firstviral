@@ -18,47 +18,39 @@
     },
     {
       "path": "/api/cron/threads-post?slot=2",
-      "schedule": "10 13 * * *"
+      "schedule": "12 13 * * *"
     },
     {
       "path": "/api/cron/threads-post?slot=3",
-      "schedule": "20 13 * * *"
+      "schedule": "24 13 * * *"
     },
     {
       "path": "/api/cron/threads-post?slot=4",
-      "schedule": "30 13 * * *"
+      "schedule": "36 13 * * *"
     },
     {
       "path": "/api/cron/threads-post?slot=5",
-      "schedule": "40 13 * * *"
+      "schedule": "48 13 * * *"
     },
     {
       "path": "/api/cron/threads-post?slot=6",
-      "schedule": "50 13 * * *"
-    },
-    {
-      "path": "/api/cron/threads-post?slot=7",
       "schedule": "0 14 * * *"
     },
     {
+      "path": "/api/cron/threads-post?slot=7",
+      "schedule": "12 14 * * *"
+    },
+    {
       "path": "/api/cron/threads-post?slot=8",
-      "schedule": "10 14 * * *"
+      "schedule": "24 14 * * *"
     },
     {
       "path": "/api/cron/threads-post?slot=9",
-      "schedule": "20 14 * * *"
+      "schedule": "36 14 * * *"
     },
     {
       "path": "/api/cron/threads-post?slot=10",
-      "schedule": "30 14 * * *"
-    },
-    {
-      "path": "/api/cron/threads-post?slot=11",
-      "schedule": "40 14 * * *"
-    },
-    {
-      "path": "/api/cron/threads-post?slot=12",
-      "schedule": "50 14 * * *"
+      "schedule": "48 14 * * *"
     }
   ]
 }

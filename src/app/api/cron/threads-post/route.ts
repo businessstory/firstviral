@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isAdminBasicAuth } from "@/lib/adminAuth";
 import { SAJU_THREADS_BODIES, SAJU_THREADS_QUEUE } from "@/data/threads-saju-queue";
 
-// 사주 쓰레드 계정 자동 발행. vercel.json 크론이 매일 밤 10시~12시(KST)에 12번(slot=1~12) 이 라우트를 부른다.
+// 사주 쓰레드 계정 자동 발행. vercel.json 크론이 매일 밤 10시~12시(KST)에 10번(slot=1~10) 이 라우트를 부른다.
 // Vercel 무료 요금제는 크론을 "그 시간대 안 아무 때나" 실행해서 두 개가 겹칠 수 있다.
 // 그래서 크론 호출은 시작 전에 무작위로 잠깐 기다리고, 직전 글이 MIN_GAP_MS 안에 올라갔으면 건너뛴다.
 // 상태 저장용 DB 없이 동작한다: 계정의 최근 글을 읽어서 대기열(SAJU_THREADS_QUEUE)의
@@ -112,7 +112,7 @@ export async function GET(req: NextRequest) {
     if (slot === 1 && remaining - 1 <= LOW_QUEUE_WARNING) {
       await sendAlert(
         `남은 글 ${remaining - 1}개`,
-        `준비해 둔 사주 글이 ${remaining - 1}개 남았어요 (매일 밤 10~12시에 12개씩 올라가요).\nClaude에게 "사주 쓰레드 글 더 써줘"라고 말해 주세요.`
+        `준비해 둔 사주 글이 ${remaining - 1}개 남았어요 (매일 밤 10~12시에 10개씩 올라가요).\nClaude에게 "사주 쓰레드 글 더 써줘"라고 말해 주세요.`
       );
     }
 
