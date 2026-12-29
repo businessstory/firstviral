@@ -1,7 +1,7 @@
 import PdfApplicationForm from "@/components/PdfApplicationForm";
 
 export const metadata = {
-  title: "인스타그램 100만 뷰 공식 5가지 PDF | 비즈니스 스토리",
+  title: "인스타그램 100만 뷰 공식 5가지 PDF",
 };
 
 export default function MillionViewsPdfPage() {

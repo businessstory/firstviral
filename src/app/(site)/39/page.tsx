@@ -2,6 +2,11 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import ReviewsList from "@/components/ReviewsList";
 import PageTitle from "@/components/PageTitle";
 
+export const metadata = {
+  title: "수강생 후기",
+  description: "비즈니스 스토리 수강생들이 직접 말하는 인스타그램 계정 변화와 컨설팅 후기.",
+};
+
 // 실제 편집 완료된 후기 영상
 const featured = {
   youtubeId: "FQKgCmWbMz0",

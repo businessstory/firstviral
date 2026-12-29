@@ -3,6 +3,24 @@ import { notFound } from "next/navigation";
 import { postsBySlug } from "@/data/posts";
 import { getNewsletterPostById } from "@/lib/supabase";
 import LinkifiedText from "@/components/LinkifiedText";
+import JsonLd from "@/components/JsonLd";
+import { SITE, absUrl } from "@/lib/site";
+
+const excerpt = (body: string) => body.replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim().slice(0, 150);
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const db = await getNewsletterPostById(id);
+  const title = db?.title ?? postsBySlug[id]?.title;
+  if (!title) return {};
+  const description = db ? excerpt(db.body) : `${title} - 비토리 칼럼`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/48/${id}` },
+    openGraph: { type: "article", title, description, ...(db?.thumbnail_url ? { images: [db.thumbnail_url] } : {}) },
+  };
+}
 
 export default async function NewsletterPostPage({
   params,
@@ -15,6 +33,20 @@ export default async function NewsletterPostPage({
   if (dbPost) {
     return (
       <article className="mx-auto max-w-2xl px-5 py-16">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: dbPost.title,
+            description: excerpt(dbPost.body),
+            datePublished: dbPost.published_at,
+            inLanguage: "ko-KR",
+            url: absUrl(`/48/${id}`),
+            ...(dbPost.thumbnail_url ? { image: dbPost.thumbnail_url } : {}),
+            author: { "@type": "Person", name: SITE.founder, alternateName: "비토리" },
+            publisher: { "@id": `${SITE.url}/#organization` },
+          }}
+        />
         <Link href="/48" className="text-xs font-medium text-neutral-400 hover:text-neutral-700">
           ← 비토리 칼럼 목록
         </Link>

@@ -1,5 +1,10 @@
 import LeadMagnetCard from "@/components/LeadMagnetCard";
 
+export const metadata = {
+  title: "인스타그램 수익화 전용 자료",
+  description: "인스타그램 자가진단 템플릿과 수익화 강의 VOD. 이름과 연락처를 남기면 바로 보내 드려요.",
+};
+
 const templates = [
   {
     leadMagnet: "template_selfcheck",

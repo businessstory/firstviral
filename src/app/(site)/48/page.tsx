@@ -4,6 +4,11 @@ import { newsletterPosts as legacyPosts } from "@/data/newsletter-posts";
 import Tag from "@/components/Tag";
 import PageTitle from "@/components/PageTitle";
 
+export const metadata = {
+  title: "비토리 칼럼",
+  description: "조회수 수십만~수천만 회 릴스·쇼츠의 후킹과 구조를 분석하는 비토리 칼럼.",
+};
+
 export const revalidate = 300;
 
 export default async function NewsletterPage() {

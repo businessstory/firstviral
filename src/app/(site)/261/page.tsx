@@ -4,6 +4,11 @@ import DownloadWithPopup from "@/components/DownloadWithPopup";
 import Tag from "@/components/Tag";
 import PageTitle from "@/components/PageTitle";
 
+export const metadata = {
+  title: "무료 자료실",
+  description: "클로드 주제 추천 프롬프트, 캐러셀 프롬프트, 인스타그램 자가진단 템플릿, 수익화 무료 강의를 무료로 받아 보세요.",
+};
+
 type FreeCard = {
   image: string;
   title: string;

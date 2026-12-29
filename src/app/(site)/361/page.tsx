@@ -2,6 +2,11 @@ import Link from "next/link";
 import Tag from "@/components/Tag";
 import PageTitle from "@/components/PageTitle";
 
+export const metadata = {
+  title: "클래스 & 컨설팅",
+  description: "인스타 PDF 3종 + 1:1 맞춤 컨설팅, AI로 월 100만 원 무료강의.",
+};
+
 const BUTTON_CLASS =
   "press mt-4 block w-full rounded-full py-3 text-center text-[15px] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
 const BUTTON_PRIMARY = `${BUTTON_CLASS} bg-brand-700 text-white hover:bg-brand-800`;
