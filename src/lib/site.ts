@@ -15,6 +15,8 @@ export const SITE = {
   },
   businessNumber: "781-40-01405",
   kakao: "https://open.kakao.com/o/guYU4YMi",
+  instagram: "https://www.instagram.com/_business.story/",
+  youtube: "https://www.youtube.com/@Betory100",
 } as const;
 
 // 검색에 내보낼 공개 페이지 (관리자·로그인·API는 제외)
