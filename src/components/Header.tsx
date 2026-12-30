@@ -9,8 +9,6 @@ import AccountMenu from "./AccountMenu";
 const navItems = [
   { label: "무료 자료실", href: "/261" },
   { label: "수강생 후기", href: "/39" },
-  { label: "릴스 트렌드", href: "/trends" },
-  { label: "비토리 칼럼", href: "/48" },
   { label: "컨설팅 신청", href: "/361" },
 ];
 

@@ -32,6 +32,14 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "img.youtube.com" },
     ],
   },
+  // 비토리 칼럼·릴스 트렌드는 잠시 숨김 (코드·데이터는 그대로, 이 줄만 지우면 다시 열림)
+  async redirects() {
+    return [
+      { source: "/48", destination: "/", permanent: false },
+      { source: "/48/:path*", destination: "/", permanent: false },
+      { source: "/trends", destination: "/", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {
@@ -43,6 +51,12 @@ const nextConfig: NextConfig = {
         source: "/free-resources/carousel-prompt.txt",
         headers: [
           { key: "Content-Disposition", value: "attachment; filename=\"carousel-prompt.txt\"; filename*=UTF-8''%EC%9D%B8%EC%8A%A4%ED%83%80%EA%B7%B8%EB%9E%A8_%EC%BA%90%EB%9F%AC%EC%85%80_%EB%AC%B4%EB%A3%8C_%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8.txt" },
+        ],
+      },
+      {
+        source: "/free-resources/ai-book-prompt.txt",
+        headers: [
+          { key: "Content-Disposition", value: "attachment; filename=\"ai-book-prompt.txt\"; filename*=UTF-8''%EB%8F%85%EC%84%9C_%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8.txt" },
         ],
       },
       {

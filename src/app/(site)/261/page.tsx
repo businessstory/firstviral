@@ -6,7 +6,7 @@ import PageTitle from "@/components/PageTitle";
 
 export const metadata = {
   title: "무료 자료실",
-  description: "클로드 주제 추천 프롬프트, 캐러셀 프롬프트, 인스타그램 자가진단 템플릿, 수익화 무료 강의를 무료로 받아 보세요.",
+  description: "독서 프롬프트, 클로드 주제 추천 프롬프트, 캐러셀 프롬프트, 인스타그램 자가진단 템플릿, 수익화 무료 강의를 무료로 받아 보세요.",
 };
 
 type FreeCard = {
@@ -21,6 +21,13 @@ type FreeCard = {
 };
 
 const cards: FreeCard[] = [
+  {
+    image: "/free-resources/ai-book-prompt.png",
+    title: "독서 프롬프트: 500페이지 책도 명령어 한 줄로 정리",
+    tag: "프롬프트",
+    isNew: true,
+    action: { type: "download", href: "/free-resources/ai-book-prompt.txt", filename: "독서_프롬프트.txt" },
+  },
   {
     image: "/free-resources/claude-topic-prompt.png",
     title: "카테고리만 넣으면 주제 10개 뽑아주는 클로드 프롬프트",
